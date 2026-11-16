@@ -27,7 +27,6 @@ export function Navbar() {
         >
           <a
             href="https://sid12g.dev"
-            target="_blank"
             rel="noopener noreferrer"
             className={linkClass}
           >
