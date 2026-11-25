@@ -14,7 +14,7 @@ export default function Footer() {
       <Divider />
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm leading-none text-secondary">
-          © {year} sid12g - Sungmin Cho
+          © {year} sid12g · Sungmin Cho
         </p>
         <div className="flex items-center gap-5">
           {links.map((link) => (
