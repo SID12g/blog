@@ -194,16 +194,6 @@ html[data-custom-cursor] * {
   color: var(--color-invert-fg);
 }
 
-.icon {
-  display: inline-block;
-  flex-shrink: 0;
-  background-color: currentColor;
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-}
-
 /* ===== Prose ===== */
 /* mdx.tsx가 별도 컴포넌트로 스타일링하지 않는 태그(제목, 문단, 링크, 목록, strong, hr, 이미지 캡션)만 다룸
    pre/code/blockquote/table은 mdx.tsx 컴포넌트에서 직접 스타일링 */
