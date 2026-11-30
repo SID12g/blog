@@ -8,7 +8,6 @@ import { baseUrl } from "@/app/sitemap";
 import CopyCurrentLink from "@/components/copy-link";
 import Comments from "@/components/comments";
 import Section from "@/components/section";
-import { ArrowLeftIcon } from "@/components/icons";
 
 export async function generateStaticParams() {
   let posts = getBlogPosts();
@@ -84,14 +83,6 @@ export default async function Blog({ params }) {
       />
 
       <div className="flex flex-col gap-8">
-        <Link
-          href="/"
-          className="-my-1 flex w-fit items-center gap-1.5 py-1 pr-2 text-sm leading-[1.2] font-medium text-secondary transition-colors duration-150 hover:text-primary"
-        >
-          <ArrowLeftIcon className="size-3.5" />
-          목록으로
-        </Link>
-
         {post.metadata.image && (
           <div className="aspect-video w-full overflow-hidden rounded-lg bg-surface">
             <Image
