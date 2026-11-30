@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   let post = getBlogPosts().find((post) => post.slug === slug);
   if (!post) {
-    return;
+    notFound();
   }
 
   let { title, publishedAt: publishedTime, summary: description, image } = post.metadata;
