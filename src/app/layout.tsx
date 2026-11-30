@@ -89,7 +89,7 @@ export default function RootLayout({
         <div className="flex min-h-screen flex-col pt-6 sm:pt-10">
           <Navbar />
           <div className="mx-auto flex w-full max-w-[648px] flex-1 flex-col gap-[60px] px-6 pt-11 pb-14">
-            <main className="flex-1">{children}</main>
+            <main className="flex flex-1 flex-col">{children}</main>
             <Footer />
           </div>
         </div>
