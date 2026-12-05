@@ -3,11 +3,12 @@ import BlogExplorer, {
   BlogExplorerFallback,
 } from "@/components/blog-explorer";
 import { getBlogPosts, getTagCounts } from "@/utils";
+import { pageMetadata, siteDescription, siteName } from "@/metadata";
 
-export const metadata = {
-  title: "sead post",
-  description: "Welcome to sead post",
-};
+export const metadata = pageMetadata("/", {
+  title: siteName,
+  description: siteDescription,
+});
 
 export default function Page() {
   const posts = getBlogPosts().map(({ content, ...rest }) => rest);

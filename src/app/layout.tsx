@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Cursor from "@/components/cursor";
 import Footer from "@/components/footer";
 import { Navbar } from "@/components/nav";
+import { author, siteDescription, siteName } from "@/metadata";
 import { baseUrl } from "./sitemap";
 import Script from "next/script";
 
@@ -34,22 +35,22 @@ const jetBrainsMono = localFont({
   display: "swap",
 });
 
+// 페이지별 주소·Open Graph는 각 페이지에서 pageMetadata로 지정
+// (주소(canonical)·og:url을 여기 두면 따로 지정하지 않은 하위 페이지가 모두 홈을 가리키게 됨)
+// 공유 이미지는 opengraph-image.tsx가 만들고, X 카드는 Next.js가 openGraph에서 채움
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "sead post",
-  description: "Welcome to sead post",
+  title: siteName,
+  description: siteDescription,
+  applicationName: siteName,
+  authors: [author],
+  creator: author.name,
   openGraph: {
-    title: "sead post",
-    description: "Welcome to sead post",
-    url: baseUrl,
-    siteName: "sead post",
-    locale: "ko_KR",
     type: "website",
-    images: ["/images/og-image.png"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/images/og-image.png"],
+    siteName,
+    title: siteName,
+    description: siteDescription,
+    locale: "ko_KR",
   },
   robots: {
     index: true,

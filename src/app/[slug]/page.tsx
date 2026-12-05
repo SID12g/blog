@@ -8,6 +8,7 @@ import { baseUrl } from "@/app/sitemap";
 import CopyCurrentLink from "@/components/copy-link";
 import Comments from "@/components/comments";
 import Section from "@/components/section";
+import { author, pageMetadata } from "@/metadata";
 
 export async function generateStaticParams() {
   let posts = getBlogPosts();
@@ -24,27 +25,14 @@ export async function generateMetadata({ params }) {
     notFound();
   }
 
-  let { title, publishedAt: publishedTime, summary: description, image } = post.metadata;
-  let ogImage = image ? `${baseUrl}${image}` : `${baseUrl}/images/og-image.png`;
+  const { title, publishedAt, summary, tag } = post.metadata;
 
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      publishedTime,
-      url: `${baseUrl}/${post.slug}`,
-      images: [{ url: ogImage }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+  // 공유 이미지는 같은 폴더의 opengraph-image.tsx가 제목·요약·태그(와 글 이미지)로 만듦
+  return pageMetadata(
+    `/${post.slug}`,
+    { title, description: summary },
+    { publishedTime: publishedAt, tags: tag },
+  );
 }
 
 export default async function Blog({ params }) {
@@ -70,13 +58,15 @@ export default async function Blog({ params }) {
             datePublished: post.metadata.publishedAt,
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
+            // 대표 이미지가 없으면 링크 미리보기용 공유 이미지를 씀
             image: post.metadata.image
               ? `${baseUrl}${post.metadata.image}`
-              : undefined,
+              : `${baseUrl}/${post.slug}/opengraph-image`,
             url: `${baseUrl}/${post.slug}`,
             author: {
               "@type": "Person",
-              name: "Sungmin Cho",
+              name: author.name,
+              url: author.url,
             },
           }),
         }}
